@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codelco Workshop — Guion de exposición (ES) — V10</title>
+<style>
+  :root {
+    --bg:#0b1620; --panel:#12222f; --panel2:#162a3a; --ink:#e8f0f5; --muted:#8fa6b6;
+    --accent:#2aa6d6; --accent2:#2ecc9b; --line:#1e3547; --warn:#ffc857;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,"SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px; line-height:1.55;
+  }
+  .wrap { max-width:860px; margin:0 auto; padding:32px 20px 80px; }
+  header { margin-bottom:22px; }
+  .kicker { font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+  h1 { font-size:30px; margin:6px 0 4px; font-weight:650; letter-spacing:-.01em; }
+  .sub { color:var(--muted); font-size:16px; margin:0 0 18px; }
+  .meta { color:var(--muted); font-size:14px; margin:0 0 14px; }
+  .guide { display:grid; gap:10px; margin:16px 0 26px; }
+  .gcard { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:14.5px; color:#cfe0ea; }
+  .gcard strong { color:var(--accent); }
+  .toolbar { display:flex; gap:10px; margin:0 0 16px; flex-wrap:wrap; }
+  .toolbar button {
+    background:var(--panel); color:var(--ink); border:1px solid var(--line);
+    border-radius:9px; padding:8px 13px; font-size:13.5px; cursor:pointer;
+  }
+  .toolbar button:hover { border-color:var(--accent); color:#fff; }
+  .slide { background:var(--panel); border:1px solid var(--line); border-radius:14px; margin:0 0 12px; overflow:hidden; transition:border-color .15s; }
+  .slide.open { border-color:var(--accent); background:var(--panel2); }
+  .slide-head { display:flex; align-items:center; gap:12px; padding:14px 16px; cursor:pointer; user-select:none; }
+  .num { font-variant-numeric:tabular-nums; font-weight:750; color:var(--accent); font-size:14px; min-width:26px; }
+  .slide-head h2 { font-size:16.5px; margin:0; flex:1; font-weight:600; }
+  .time { font-variant-numeric:tabular-nums; font-size:12.5px; color:var(--accent2); background:rgba(46,204,155,.1);
+           border:1px solid rgba(46,204,155,.25); padding:3px 9px; border-radius:999px; white-space:nowrap; }
+  .chev { color:var(--muted); transition:transform .2s; font-size:13px; }
+  .slide.open .chev { transform:rotate(90deg); color:var(--accent); }
+  .slide-body { display:grid; grid-template-rows:0fr; transition:grid-template-rows .25s ease; }
+  .slide.open .slide-body { grid-template-rows:1fr; }
+  .slide-body .inner { overflow:hidden; padding:0 18px; }
+  .slide.open .slide-body .inner { padding:2px 18px 18px; }
+  .slide p { margin:0 0 12px; color:#dce8ef; }
+  .slide p:last-child { margin-bottom:0; }
+  .notes { margin-top:28px; background:rgba(255,200,87,.06); border:1px solid rgba(255,200,87,.25);
+            border-radius:14px; padding:16px 18px; }
+  .notes h3 { margin:0 0 10px; font-size:15px; color:var(--warn); }
+  .notes ul { margin:0; padding-left:20px; }
+  .notes li { margin:0 0 8px; font-size:14px; color:#e9ddc0; }
+  .notes li:last-child { margin-bottom:0; }
+  footer { color:var(--muted); font-size:12.5px; margin-top:26px; text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">SUPCON × CONECTA Ingeniería</div>
+    <h1>Codelco Workshop — Guion de exposición — Español</h1>
+    <p class="sub">Guion narrativo V10 para SUPCON × CONECTA Ingeniería | Misma estructura de 9 diapositivas del deck V9</p>
+    <div class="guide">
+      <div class="gcard"><strong>Guía de tiempos:</strong> ~10:15 hablados a ritmo de ensayo (140 palabras por minuto), más 0:48 de video opcional y transiciones. Ensayar para mantenerse por debajo de 14:00.</div>
+      <div class="gcard"><strong>Guía para el expositor:</strong> usar esto como guía narrativa, no como texto a leer literalmente. Mantener las afirmaciones y los límites técnicos con precisión. Si el tiempo es corto, omitir el video antes que apurar las advertencias de seguridad.</div>
+      <div class="gcard"><strong>Arco narrativo:</strong> 01 el riesgo no avisa · 02 la cifra que no cubre a nadie · 03 tres capas, tres momentos · 04 dos preguntas, dos tecnologías · 05 una obra, no una mina · 06 lo más cerca que tenemos · 07 dos formas de empezar · 08 doce semanas para convertir conversación en evidencia · 09 tres preguntas que nos ayudan a empezar.</div>
+    </div>
+    <div class="toolbar">
+      <button onclick="allOpen(true)">Expandir todo</button>
+      <button onclick="allOpen(false)">Colapsar todo</button>
+      <button onclick="toggleSpeak()" id="speakBtn">▶ Leer en voz alta</button>
+    </div>
+  </header>
+
+    <article class="slide" data-idx="01">
+      <div class="slide-head" onclick="toggle(this)">
+        <span class="num">01</span>
+        <h2>SEGURIDAD MINERA — EL RIESGO NO AVISA</h2>
+        <span class="time">1:05</span>
+        <span class="chev">▸</span>
+      </div>
+      <div class="slide-body"><div class="inner"><p>Buenos días a todos. Soy Victor Vilche, de CONECTA Ingeniería, y estoy aquí en nombre de SUPCON. Gracias por recibirnos y por la orientación que nos han dado durante toda nuestra preparación.</p><p>Hay una idea que quiero dejar instalada antes de mostrar cualquier equipo: el riesgo en una faena no avisa. Una roca que se suelta, un equipo móvil que dobla en una rampa, un frente que cambia de condición: todo ocurre en segundos, y en ese momento lo único que importa es saber quién está cerca.</p><p>Por eso este taller no empieza por la tecnología. Empieza por una pregunta operacional: cuando el riesgo aparece, ¿el sistema de seguridad sabe exactamente dónde está cada persona, o solo sabe cuántas entraron?</p><p>Y una promesa de entrada. No venimos a reemplazar los controles de seguridad que Codelco ya tiene; queremos explorar dónde una capacidad complementaria y medible podría sumar, y que ustedes decidan si vale la pena probarla.</p></div></div>
+    </article>
+    <article class="slide" data-idx="02">
+      <div class="slide-head" onclick="toggle(this)">
+        <span class="num">02</span>
+        <h2>RIESGOS DE SEGURIDAD Y CONTINUIDAD OPERACIONAL — LA CIFRA QUE NO CUBRE A NADIE</h2>
+        <span class="time">1:25</span>
+        <span class="chev">▸</span>
+      </div>
+      <div class="slide-body"><div class="inner"><p>Partamos por los datos de la industria chilena, no por una operación individual de Codelco. Según SERNAGEOMIN, el 23 por ciento de los accidentes fatales de la gran y mediana minería entre 2000 y 2025 se asocian a vehículos motorizados y equipos móviles. Y en 2025, nueve de los catorce accidentes fatales en minería ocurrieron en operaciones subterráneas.</p><p>Son categorías y períodos distintos, y sostienen una lectura honesta: cuando un evento grave ocurre, lo que sigue también importa. Hay acceso que se restringe, protocolos de emergencia que se activan, reinicios graduales que toman horas. En esos minutos, la información confiable no es un lujo: es lo que permite decidir rápido y sostener la continuidad.</p><p>Y acá viene la parte que quiero decir con cuidado, porque es lo que separa una promesa de una propuesta. El 23 por ciento no es la proporción de accidentes que un tag o un aviso de proximidad habría evitado. No lo es, y no lo vamos a usar así.</p><p>Entonces la pregunta que nos trae acá no es cuánto reduce esto las cifras. Es: ¿dónde podría una tecnología específica agregar valor medible, junto a los controles que Codelco ya tiene implementados?</p></div></div>
+    </article>
+    <article class="slide" data-idx="03">
+      <div class="slide-head" onclick="toggle(this)">
+        <span class="num">03</span>
+        <h2>DE LAS SEÑALES DE UBICACIÓN A LA ACCIÓN DE SEGURIDAD — TRES CAPAS, TRES MOMENTOS</h2>
+        <span class="time">1:35</span>
+        <span class="chev">▸</span>
+      </div>
+      <div class="slide-body"><div class="inner"><p>La solución propuesta tiene tres capacidades, y no todas dependen de las mismas condiciones. Cada una responde a un momento distinto del riesgo.</p><p>Prevención local. Etiquetas de personal y el terminal vehicular MA5500 miden distancia y dirección y entregan avisos en cabina, sonoros y visuales. Nuestro equipo técnico confirmó el principio de diseño: rango y aviso locales, sin depender de la red central de posicionamiento. Que funcione en la práctica depende de equipos operativos, energía y condiciones de terreno. Por eso el desempeño real se valida en sitio.</p><p>Búsqueda en emergencia. Cuando la red principal no está disponible, el TBSR-1000 permite buscar en terreno. Su compatibilidad con las etiquetas seleccionadas, el alcance real y su desempeño bajo condiciones subterráneas obstruidas están por verificar. Es un apoyo al rescate, no una garantía de detección tras un derrumbe.</p><p>Visibilidad centralizada. Las balizas UWB y la infraestructura de comunicaciones soportan la plataforma: historial de ubicación, conteo de personal, eventos SOS, geocercas y registros, sujeto a la disponibilidad del sistema.</p><p>Si se llevan una sola frase de esta diapositiva, que sea esta: aviso local para la prevención, búsqueda en terreno para la emergencia y visibilidad central para la gestión coordinada. Los tres son capacidades; ninguna resuelve sola. Por eso creemos que la combinación vale la pena evaluarla en un sitio específico de Codelco.</p></div></div>
+    </article>
+    <article class="slide" data-idx="04">
+      <div class="slide-head" onclick="toggle(this)">
+        <span class="num">04</span>
+        <h2>RFID VERSUS UWB — DOS PREGUNTAS, DOS TECNOLOGÍAS</h2>
+        <span class="time">1:00</span>
+        <span class="chev">▸</span>
+      </div>
+      <div class="slide-body"><div class="inner"><p>Anexo técnico. Un RFID convencional de punto sirve para saber cuándo una persona pasa por un lector, por ejemplo en una entrada o un punto de control. No entrega, por sí solo, la posición continua entre esos puntos. La pregunta que responde es: ¿pasó?</p><p>Un sistema UWB de localización en tiempo real, bien diseñado, puede estimar posición o distancia dentro del área cubierta y apoyar rutas, geocercas y avisos de proximidad. La pregunta que responde es: ¿dónde está y a qué distancia? Y depende del equipamiento y de la configuración.</p><p>No estamos diciendo que todo RFID sea igual, ni que el UWB funcione sin infraestructura. La cobertura, la calibración, la energía y el diseño de la red importan. Lo que sí decimos es que la tecnología se elige según el escenario de seguridad que se quiere validar.</p></div></div>
+    </article>
+    <article class="slide" data-idx="05">
+      <div class="slide-head" onclick="toggle(this)">
+        <span class="num">05</span>
+        <h2>REFERENCIA INDUSTRIAL: CRCC–ARAMCO ACADEMY — UNA OBRA, NO UNA MINA</h2>
+        <span class="time">0:55</span>
+        <span class="chev">▸</span>
+      </div>
+      <div class="slide-body"><div class="inner"><p>Primera referencia: CRCC–Aramco Academy, en Arabia Saudita. Un proyecto de construcción industrial contratado en 2023, con aproximadamente 400 pulseras inteligentes y 200 tarjetas inteligentes para monitoreo de personal y visibilidad centralizada. El equipo reportó además planificación de cobertura LoRa, alertas SOS y soporte de ubicación durante la operación.</p><p>Quiero ser transparente con lo que este caso demuestra y con lo que no. Es una referencia de construcción industrial, no una mina subterránea, y no prueba el desempeño del equipo UWB ni de la búsqueda en rescate que estamos proponiendo para Codelco.</p><p>Lo que sí demuestra es experiencia con información de personal, monitoreo de sitio y los flujos operacionales que pueden apoyar la gestión de seguridad. Es un punto de partida, no una conclusión.</p></div></div>
+    </article>
+    <article class="slide" data-idx="06">
+      <div class="slide-head" onclick="toggle(this)">
+        <span class="num">06</span>
+        <h2>REFERENCIA DE MINERÍA SUBTERRÁNEA: JINCHUAN — LO MÁS CERCA QUE TENEMOS</h2>
+        <span class="time">1:15</span>
+        <span class="chev">▸</span>
+      </div>
+      <div class="slide-body"><div class="inner"><p>La segunda referencia sí está directamente en minería subterránea: Jinchuan Mining, en China, con una solución del ecosistema de nuestro socio técnico en uso desde 2019. El material del caso reporta más de 200 estaciones base y más de 2.000 etiquetas de personal.</p><p>El sistema monitorea personas y vehículos en subterráneo, con avisos de proximidad, geocercas, SOS y visibilidad centralizada de la ubicación.</p><p>Y trae una comparación operacional que quiero leer tal como está: diez viajes de transporte de mineral que tomaban 40 minutos antes de la implementación pasaron a 35 minutos después, sobre un período de observación en terreno de tres meses. Son resultados reportados por el proyecto, en ese contexto operacional específico. No es un ahorro garantizado para Codelco.</p><p>Tenemos también un video de demostración en terreno, que podemos mostrar si el tiempo y la instalación lo permiten. Ilustra la interfaz de monitoreo y el tipo de flujo subterráneo involucrado. Es lo más cerca que estamos hoy de lo que Codelco podría necesitar, y por eso las condiciones de Codelco siguen exigiendo su propia prueba en sitio.</p></div></div>
+    </article>
+    <article class="slide" data-idx="07">
+      <div class="slide-head" onclick="toggle(this)">
+        <span class="num">07</span>
+        <h2>APLICACIONES MINERAS PROPUESTAS — DOS FORMAS DE EMPEZAR</h2>
+        <span class="time">1:35</span>
+        <span class="chev">▸</span>
+      </div>
+      <div class="slide-body"><div class="inner"><p>Sobre la base de la solución y las referencias, proponemos dos direcciones de partida. No un despliegue de todas las funciones disponibles.</p><p>Primera: tránsito minero más seguro. En rampas, intersecciones y zonas seleccionadas, los avisos locales apoyan a las personas que trabajan cerca de equipos móviles. El MA5500 tiene especificación nominal de hasta 40 metros en línea de vista despejada. El desempeño real, incluido el retardo de alarma extremo a extremo y los avisos innecesarios o no detectados, se prueba en el entorno elegido. El 23 por ciento de la industria no es la proporción que este sistema puede evitar: para el piloto compararíamos eventos de proximidad contra una línea base y acordaríamos juntos qué constituye una mejora significativa.</p><p>Segunda: soporte de ubicación para emergencias. SOS, conteo de personal, posiciones históricas y una búsqueda en terreno que podría validarse, para apoyar la respuesta. Mediríamos tiempo para localizar y disponibilidad de la información bajo condiciones de prueba acordadas.</p><p>Sobre las metas técnicas, y quiero ser preciso con la unidad: la precisión estática unidimensional propuesta de menos de 30 centímetros y la latencia media de los datos de ubicación de menos de 1.300 milisegundos a un hercio son metas de prueba, no resultados de terreno de Codelco. Y la latencia de esos datos no es lo mismo que la latencia del aviso en cabina.</p></div></div>
+    </article>
+    <article class="slide" data-idx="08">
+      <div class="slide-head" onclick="toggle(this)">
+        <span class="num">08</span>
+        <h2>PILOTO DE TERRENO FOCALIZADO — DOCE SEMANAS PARA CONVERTIR CONVERSACIÓN EN EVIDENCIA</h2>
+        <span class="time">1:10</span>
+        <span class="chev">▸</span>
+      </div>
+      <div class="slide-body"><div class="inner"><p>Para convertir esta conversación en evidencia, sugerimos un escenario de seguridad definido en un sitio seleccionado. El plan ilustrativo es de doce semanas, sujeto al alcance acordado y a los requerimientos del sitio.</p><p>Semanas uno y dos: seleccionar el área, revisar los controles existentes y establecer la línea base. Semanas tres y cuatro: instalación, configuración y chequeos iniciales. Semanas cinco a diez: validación en terreno. Semanas once y doce: revisar resultados y decidir los siguientes pasos.</p><p>Antes de partir, acordaríamos juntos los criterios de aceptación: las pruebas relevantes de posicionamiento, avisos o soporte de emergencia. Las cifras de nuestra propuesta son metas de prueba preliminares. El desempeño en terreno se mide y se documenta.</p><p>Comercialmente, proponemos un piloto pagado y focalizado, con equipamiento y servicios definidos y cotizados de forma transparente. SUPCON aporta la ingeniería y CONECTA coordina el soporte local en Chile. La intención es comenzar de a poco, aprender de resultados reales y solo entonces discutir si un despliegue mayor está justificado.</p></div></div>
+    </article>
+    <article class="slide" data-idx="09">
+      <div class="slide-head" onclick="toggle(this)">
+        <span class="num">09</span>
+        <h2>GRACIAS / PREGUNTAS — TRES PREGUNTAS QUE NOS AYUDAN A EMPEZAR</h2>
+        <span class="time">0:25</span>
+        <span class="chev">▸</span>
+      </div>
+      <div class="slide-body"><div class="inner"><p>Muchas gracias por su tiempo y por la oportunidad de intercambiar ideas. Invitamos sus preguntas. En particular, nos ayudan tres: qué cobertura tienen hoy los sistemas existentes, cuál es el escenario de riesgo prioritario para ustedes y cómo evaluarían juntos un piloto significativo. Con esas tres respuestas podemos pasar de una conversación a una propuesta.</p></div></div>
+    </article>
+
+  <section class="notes">
+    <h3>Nota de entrega</h3>
+    <ul><li>Este es el guion de ensayo de la exposicion. Los limites tecnicos estan incorporados en el texto: leer las cifras como metas de prueba y no como resultados medidos en la faena.</li></ul>
+  </section>
+
+  <footer>Guion en español · V10 narrativo · 1435 palabras habladas · ~10:15 a 140 ppm</footer>
+</div>
+
+<script>
+function toggle(el) {
+  el.parentElement.classList.toggle('open');
+}
+function allOpen(open) {
+  document.querySelectorAll('.slide').forEach(s => s.classList.toggle('open', open));
+}
+let speaking = false;
+function toggleSpeak() {
+  const btn = document.getElementById('speakBtn');
+  if (speaking) { speechSynthesis.cancel(); speaking = false; btn.textContent = '▶ Leer en voz alta'; return; }
+  const id = [...document.querySelectorAll('.slide')].findIndex(s => s.classList.contains('open'));
+  const slides = [...document.querySelectorAll('.slide')];
+  const target = id >= 0 ? [slides[id]] : slides;
+  const text = target.map(s => s.querySelector('.slide-body').innerText).join(' ');
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'es-CL'; u.rate = 1.0;
+  u.onend = () => { speaking = false; btn.textContent = '▶ Leer en voz alta'; };
+  speechSynthesis.speak(u);
+  speaking = true; btn.textContent = '■ Detener';
+}
+// abrir la primera por defecto
+const first = document.querySelector('.slide');
+if (first) first.classList.add('open');
+</script>
+</body>
+</html>
